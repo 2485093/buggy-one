@@ -1,0 +1,39 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: buggycode-in
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY:}
+    base-url: https://generativelanguage.googleapis.com/v1beta
+  model: ${GEMINI_MODEL:gemini-2.5-flash}
+  # If the primary model returns 429 RESOURCE_EXHAUSTED (daily quota hit on the
+  # free tier), the service walks this list in order. Each model has a
+  # separate free-tier quota.
+  fallback-models: ${GEMINI_FALLBACK_MODELS:gemini-2.0-flash,gemini-2.0-flash-lite,gemini-flash-latest}
+  timeout-seconds: ${GEMINI_TIMEOUT_SECONDS:120}
+
+project-review:
+  max-files: ${PROJECT_MAX_FILES:25}
+  max-total-chars: ${PROJECT_MAX_TOTAL_CHARS:60000}
+  max-file-chars: ${PROJECT_MAX_FILE_CHARS:8000}
+  workspace-dir: ${PROJECT_WORKSPACE_DIR:}
+  git:
+    # Disable TLS verification for JGit clones only (Gemini calls remain verified).
+    # Useful on corporate networks where a proxy intercepts TLS with its own CA.
+    insecure-ssl: ${PROJECT_GIT_INSECURE_SSL:true}
+
+logging:
+  level:
+    root: INFO
+    com.example.codereview: INFO
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"

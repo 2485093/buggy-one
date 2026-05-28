@@ -1,0 +1,9 @@
+server:
+  port: 0
+
+gemini:
+  api:
+    key: test-key
+    base-url: http://localhost:1
+  model: gemini-1.5-flash
+  timeout-seconds: 5
